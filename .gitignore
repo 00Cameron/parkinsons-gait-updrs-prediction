@@ -1,0 +1,7 @@
+# Mobilise-D data (download from Zenodo, do not commit)
+*.zip
+Clinical Data/
+Aggregated DMO Data/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
