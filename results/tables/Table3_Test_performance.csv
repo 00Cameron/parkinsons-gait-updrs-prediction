@@ -1,0 +1,7 @@
+,Test MAE,Test RMSE,R2
+Ridge - Clinical Only,8.99,11.33,0.1
+Ridge - Clinical + Gait,9.45,11.66,0.045
+Random Forest - Clinical Only,8.98,11.5,0.071
+Random Forest - Clinical + Gait,9.01,11.25,0.112
+No-Change Baseline,10.14,12.65,-0.123
+Median-Change Baseline,9.62,12.13,-0.034

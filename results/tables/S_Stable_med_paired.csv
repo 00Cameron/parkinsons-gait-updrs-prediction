@@ -1,0 +1,3 @@
+Model,Mean MAE improvement,SD of fold differences,Folds improved,Corrected t,p (df=24)
+Ridge,0.082,0.257,16/25,0.59,0.56
+Random Forest,0.287,0.442,20/25,1.21,0.239

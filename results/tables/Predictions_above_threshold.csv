@@ -1,0 +1,5 @@
+,Test predictions >= 5
+Ridge - Clinical Only,20
+Ridge - Clinical + Gait,19
+Random Forest - Clinical Only,39
+Random Forest - Clinical + Gait,18

@@ -1,0 +1,5 @@
+,ws_1030_avg_w,cadence_all_avg_w,strlen_1030_avg_w,strdur_all_avg_w
+ws_1030_avg_w,1.0,0.23,0.86,-0.09
+cadence_all_avg_w,0.23,1.0,-0.23,-0.67
+strlen_1030_avg_w,0.86,-0.23,1.0,0.23
+strdur_all_avg_w,-0.09,-0.67,0.23,1.0

@@ -1,0 +1,7 @@
+,Mean MAE,SD
+Ridge - Clinical Only,8.72,0.57
+Ridge - Clinical + Gait,8.69,0.55
+Random Forest - Clinical Only,9.0,0.5
+Random Forest - Clinical + Gait,8.69,0.59
+No-Change Baseline,9.17,0.69
+Median-Change Baseline,8.99,0.67

@@ -1,0 +1,5 @@
+Model,Advantage (MAE points),95% CI low,95% CI high,CI includes zero
+Ridge - Clinical Only,0.63,-0.002,1.26,True
+Ridge - Clinical + Gait,0.17,-0.633,0.967,True
+Random Forest - Clinical Only,0.65,-0.27,1.589,True
+Random Forest - Clinical + Gait,0.61,-0.187,1.47,True
