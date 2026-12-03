@@ -4,7 +4,7 @@
 
 | Notebook | Open |
 |---|---|
-| `updrs_change_prediction.ipynb` (main analysis + appendix of exploratory analyses) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/00Cameron/parkinsons-gait-updrs-prediction/blob/main/updrs_change_prediction.ipynb) |
+| `updrs_change_prediction.ipynb` (main analysis + appendix of exploratory checks) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/00Cameron/parkinsons-gait-updrs-prediction/blob/main/updrs_change_prediction.ipynb) |
 
 ## 1. Research question
 
@@ -158,7 +158,7 @@ Run the cells in order. Each numbered section matches a heading in the notebook.
 6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and Figure 2, a four-panel plot of actual vs predicted change for every model (Ridge and Random Forest, each with clinical-only and clinical + gait inputs), with a table of the spread of each model's predictions.
 7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure S1), accuracy, sensitivity, specificity, balanced accuracy and AUC (with bootstrap CI).
 
-### Appendix - Exploratory Analysis
+### Appendix - Collinearity of gait features vs. change and medication confound check
 
 These analyses were **not used for model or feature selection**. They reuse the data, features, models, train/test split and cross-validation functions from the main sections.
 
