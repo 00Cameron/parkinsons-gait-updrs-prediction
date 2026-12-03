@@ -155,8 +155,8 @@ Run the cells in order. Each numbered section matches a heading in the notebook.
 3. **Features, models and train/test split:** the four gait features (`ws_1030_avg_w`, `cadence_all_avg_w`, `strlen_1030_avg_w`, `strdur_all_avg_w`), an 80/20 participant-level split (**337 train / 85 test**), the outcome distribution in each subset, and the baseline-vs-change correlation on the training set.
 4. **Repeated cross-validation:** 5-fold CV repeated 5 times (25 folds) on the training set. All models and both baselines use identical folds.
 5. **Paired comparison:** the Nadeau–Bengio corrected resampled t-test on the per-fold MAE differences.
-6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and Figure 2, a four-panel plot of actual vs predicted change for every model (Ridge and Random Forest, each with clinical-only and clinical + gait inputs), with a table of the spread of each model's predictions.
-7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure S1), accuracy, recall, precision, F1 score and AUC (with bootstrap CI).
+6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and Supplementary Figure S1, a four-panel plot of actual vs predicted change for every model (Ridge and Random Forest, each with clinical-only and clinical + gait inputs), with a table of the spread of each model's predictions.
+7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure 2), accuracy, recall, precision, F1 score and AUC (with bootstrap CI).
 
 ### Appendix - Collinearity of gait features vs. change and medication confound check
 
@@ -180,9 +180,9 @@ These analyses were **not used for model or feature selection**. They reuse the 
 | Table 3 advantage over the median baseline (95% CI) | `Test_advantage_vs_median.csv` | 6 |
 | Test effect of adding gait (95% CI) | `Test_gait_effect_CI.csv` | 6 |
 | **Figure 1:** MAE by model, CV and test | `Figure1_MAE_comparison.png` | 6 |
-| **Figure 2:** actual vs predicted change, all four models (2 × 2 panels) | `Actual_vs_Predicted.png`, `Actual_vs_predicted_summary.csv` | 6 |
+| **Supplementary Figure S1:** actual vs predicted change, all four models (2 × 2 panels) | `Actual_vs_Predicted.png`, `Actual_vs_predicted_summary.csv` | 6 |
 | **Table S1:** binary classification at ≥ 5 points | `TableS1_Binary_classification.csv` | 7 |
-| **Figure S1:** confusion matrices | `Binary_Confusion_Matrices.png` | 7 |
+| **Figure 2:** confusion matrices | `Binary_Confusion_Matrices.png` | 7 |
 | Supporting tables | `Change_distribution.csv`, `Missing_values.csv`, `Train_vs_test_change.csv`, `Predictions_above_threshold.csv` | 2, 3, 6 |
 
 **Appendix** (table files start with `S_`):
