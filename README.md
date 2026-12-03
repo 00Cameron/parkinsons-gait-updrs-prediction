@@ -156,7 +156,7 @@ Run the cells in order. Each numbered section matches a heading in the notebook.
 4. **Repeated cross-validation:** 5-fold CV repeated 5 times (25 folds) on the training set. All models and both baselines use identical folds.
 5. **Paired comparison:** the Nadeau–Bengio corrected resampled t-test on the per-fold MAE differences.
 6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and Figure 2, a four-panel plot of actual vs predicted change for every model (Ridge and Random Forest, each with clinical-only and clinical + gait inputs), with a table of the spread of each model's predictions.
-7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure S1), accuracy, recall, precision, balanced accuracy and AUC (with bootstrap CI).
+7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure S1), accuracy, recall, precision, F1 score and AUC (with bootstrap CI).
 
 ### Appendix - Collinearity of gait features vs. change and medication confound check
 
@@ -218,12 +218,12 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 
 **Binary analysis (≥ 5 points; 43 of 85 test participants positive; always predicting worsening gives 50.6% accuracy):**
 
-| Model | Accuracy | Recall | Precision | Balanced acc. | AUC (95% CI) |
+| Model | Accuracy | Recall | Precision | F1 | AUC (95% CI) |
 |---|---:|---:|---:|---:|---|
-| Ridge – Clinical only | 56.5% | 30.2% | 65.0% | 56.8% | 0.61 (0.49–0.73) |
-| Ridge – Clinical + Gait | 45.9% | 18.6% | 42.1% | 46.2% | 0.57 (0.44–0.69) |
-| Random Forest – Clinical only | 55.3% | 51.2% | 56.4% | 55.3% | 0.56 (0.44–0.69) |
-| Random Forest – Clinical + Gait | 49.4% | 20.9% | 50.0% | 49.8% | 0.60 (0.48–0.72) |
+| Ridge – Clinical only | 56.5% | 30.2% | 65.0% | 41.3% | 0.61 (0.49–0.73) |
+| Ridge – Clinical + Gait | 45.9% | 18.6% | 42.1% | 25.8% | 0.57 (0.44–0.69) |
+| Random Forest – Clinical only | 55.3% | 51.2% | 56.4% | 53.7% | 0.56 (0.44–0.69) |
+| Random Forest – Clinical + Gait | 49.4% | 20.9% | 50.0% | 29.5% | 0.60 (0.48–0.72) |
 
 **Exploratory checks (Appendix):**
 
