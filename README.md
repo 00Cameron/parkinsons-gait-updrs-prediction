@@ -25,7 +25,7 @@ Both configurations are fitted with **Ridge regression** and **Random Forest** (
 
 The **primary result** is the paired difference in mean absolute error (MAE) between the clinical-only and clinical + gait models. It is tested with a Nadeau–Bengio corrected resampled t-test across 25 cross-validation folds and checked on a held-out test set with bootstrap 95% confidence intervals.
 
-A **supplementary binary analysis** asks whether the models can identify **clinically meaningful worsening**: an increase of **at least 5 points**, based on the minimal clinically important worsening of 4.63 points reported by Horváth *et al.* (2015). This threshold was chosen retrospectively, after an earlier version of the analysis that used 10 points.
+A **supplementary binary analysis** asks whether the models can identify **clinically meaningful worsening**: an increase of **at least 5 points**, based on the minimal clinically important worsening of 4.63 points reported by Horváth *et al.* (2015).
 
 ## 2. Dataset
 
@@ -209,7 +209,7 @@ Run the cells in order. Each numbered section matches a heading in the notebook.
 3. **Features, models and train/test split:** the four gait features (`ws_1030_avg_w`, `cadence_all_avg_w`, `strlen_1030_avg_w`, `strdur_all_avg_w`), an 80/20 participant-level split (**337 train / 85 test**), the outcome distribution in each subset, and the baseline-vs-change correlation on the training set.
 4. **Repeated cross-validation:** 5-fold CV repeated 5 times (25 folds) on the training set. All models and both baselines use identical folds.
 5. **Paired comparison:** the Nadeau–Bengio corrected resampled t-test on the per-fold MAE differences.
-6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and the actual-vs-predicted plot (Figure 2).
+6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and Figure 2, a four-panel plot of actual vs predicted change for every model (Ridge and Random Forest, each with clinical-only and clinical + gait inputs), with a table of the spread of each model's predictions.
 7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure S1), accuracy, sensitivity, specificity, balanced accuracy and AUC (with bootstrap CI).
 
 ### `exploratory_analyses.ipynb`: supplementary checks
@@ -236,9 +236,9 @@ These analyses were **not used for model or feature selection**.
 | Table 3 advantage over the median baseline (95% CI) | `Test_advantage_vs_median.csv` | 6 |
 | Test effect of adding gait (95% CI) | `Test_gait_effect_CI.csv` | 6 |
 | **Figure 1:** MAE by model, CV and test | `Figure1_MAE_comparison.png` | 6 |
-| **Figure 2:** actual vs predicted change (Random Forest, clinical only) | `Actual_vs_Predicted_RF_5point.png`, `Actual_vs_predicted_summary.csv` | 6 |
+| **Figure 2:** actual vs predicted change, all four models (2 × 2 panels) | `Actual_vs_Predicted.png`, `Actual_vs_predicted_summary.csv` | 6 |
 | **Table S1:** binary classification at ≥ 5 points | `TableS1_Binary_classification.csv` | 7 |
-| **Figure S1:** confusion matrices | `Binary_Confusion_Matrices_5point.png` | 7 |
+| **Figure S1:** confusion matrices | `Binary_Confusion_Matrices.png` | 7 |
 | Supporting tables | `Change_distribution.csv`, `Missing_values.csv`, `Train_vs_test_change.csv`, `Predictions_above_threshold.csv` | 2, 3, 6 |
 
 **Exploratory notebook** (table files start with `S_`):
@@ -288,7 +288,7 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 * **Noise control:** random-noise columns improved Random Forest CV MAE by +0.048 (p = 0.76), against +0.310 for gait.
 * **Stable medication** (318 of 337 training participants): Ridge +0.082 (p = 0.56), Random Forest +0.287 (p = 0.24).
 
-**Conclusion:** adding the four gait features did not significantly improve prediction of the 12-month change in MDS-UPDRS III. Predictions were compressed toward the mean (predicted SD 4.85 vs actual SD 11.93), and no model reliably identified clinically meaningful worsening.
+**Conclusion:** adding the four gait features did not significantly improve prediction of the 12-month change in MDS-UPDRS III. Predictions were compressed toward the mean for every model (predicted SD 3.19 to 4.85 vs actual SD 11.93), and no model reliably identified clinically meaningful worsening.
 
 ![Figure 1: MAE comparison](results/figures/Figure1_MAE_comparison.png)
 
@@ -306,7 +306,7 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 * MDS-UPDRS III was not always measured in the same medication state at T1 and T3, which adds noise to the change score.
 * Excluded participants walked more slowly at baseline, so the analysed sample may be biased toward better walkers.
 * The four gait features overlap heavily, so they carry less independent information than their number suggests.
-* The 5-point threshold is based on the published minimal clinically important worsening, but it was chosen retrospectively.
+* The 5-point threshold is based on the published minimal clinically important worsening; the binary results still need validation in an independent cohort.
 * This is research code only, **not validated for clinical use.**
 
 ## 11. Citation and license

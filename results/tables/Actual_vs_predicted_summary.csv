@@ -1,3 +1,6 @@
 ,Mean,SD,Min,Max
 Actual change,4.19,11.93,-24.0,29.0
-Predicted change,2.3,4.85,-12.01,7.78
+Predicted: Ridge - Clinical Only,2.55,3.19,-6.2,7.83
+Predicted: Ridge - Clinical + Gait,2.32,3.93,-9.77,11.47
+Predicted: Random Forest - Clinical Only,2.3,4.85,-12.01,7.78
+Predicted: Random Forest - Clinical + Gait,2.5,4.39,-15.16,13.73
