@@ -75,19 +75,18 @@ You can check your downloads against the MD5 checksums listed on the Zenodo reco
 ```
 .
 ├── README.md                          # this file
-├── requirements.txt                   # packages for running locally in Jupyter
 ├── updrs_change_prediction.ipynb      # MAIN ANALYSIS: models, CV, paired test, held-out test,
 │                                      #   binary analysis; Tables 1–3, S1 and Figures 1, 2, S1
 ├── exploratory_analyses.ipynb         # gait correlations and collinearity, medication state,
 │                                      #   exclusions/attrition, noise control, stable-medication check
 └── results/
     ├── figures/                       # PNG figures produced by the notebooks
-    └── tables/                        # every table from both notebooks as CSV (see section 8)
+    └── tables/                        # every table from both notebooks as CSV (see section 7)
 ```
 
 Both notebooks are saved **with their outputs**, so every table and figure can be viewed on GitHub or in Colab without running anything. The data zips are listed in `.gitignore` so they can't be committed by accident.
 
-## 5. Running in Google Colab (how the project was developed)
+## 5. How to run in Google Colab
 
 We developed and ran the project in **Google Colab** on a free **CPU** runtime. No GPU is needed. Colab already has every package the notebooks use (NumPy, pandas, SciPy, scikit-learn and Matplotlib), so there is nothing to install.
 
@@ -148,57 +147,7 @@ Then rerun from the first code cell.
 
 The main notebook saves its three PNG figures to the session's working folder, `/content`. Download them from the **Files** panel (right-click → **Download**) before the session ends. Copies from our run are already in `results/figures/`.
 
-## 6. Running locally in Jupyter
-
-We also ran both notebooks from start to finish in a fresh local environment, with no Colab. They completed with no errors, and the saved outputs in this repository come from that run. It used Python 3.12 with NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1, scikit-learn 1.9.1, Matplotlib 3.11.2 and nbconvert 7.17.2. Any recent Python 3 should work.
-
-1. **Get the code.**
-   ```bash
-   git clone https://github.com/00Cameron/parkinsons-gait-updrs-prediction.git
-   cd parkinsons-gait-updrs-prediction
-   ```
-   (Or click **Code → Download ZIP** on GitHub and unzip that, which unzips the code, not the data.)
-
-2. **Create an environment and install the packages.**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate          # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-   If you use Anaconda, `conda create -n engg680 python=3.12`, then `conda activate engg680` and `pip install -r requirements.txt`.
-
-3. **Put the data next to the notebooks.** Download the two zips (section 3) into the **repository folder**, the same folder as both `.ipynb` files. Don't unzip them, and check the names. From a terminal in the repository folder:
-   ```bash
-   curl -L -o "Clinical Data.zip"       "https://zenodo.org/api/records/21060991/files/Clinical%20Data.zip/content"
-   curl -L -o "Aggregated DMO Data.zip" "https://zenodo.org/api/records/21060991/files/Aggregated%20DMO%20Data.zip/content"
-   ```
-   (`curl` is included with macOS, Linux and Windows 10/11. In Windows PowerShell, type `curl.exe` instead of `curl`.)
-
-   Your folder should now look like this:
-   ```
-   parkinsons-gait-updrs-prediction/
-   ├── updrs_change_prediction.ipynb
-   ├── exploratory_analyses.ipynb
-   ├── Clinical Data.zip
-   ├── Aggregated DMO Data.zip
-   └── ...
-   ```
-
-4. **Run them.**
-   ```bash
-   jupyter notebook
-   ```
-   Open either notebook, then choose **Run → Run All Cells** (in JupyterLab) or **Kernel → Restart & Run All** (in classic Notebook). VS Code's notebook editor works too: pick the `venv` interpreter as the kernel.
-
-   To run both without opening a browser (this overwrites the saved outputs with your own run):
-   ```bash
-   jupyter nbconvert --to notebook --execute --inplace updrs_change_prediction.ipynb
-   jupyter nbconvert --to notebook --execute --inplace exploratory_analyses.ipynb
-   ```
-
-**Note:** the first code cell contains `from google.colab import files`. This line only runs if the two zips are **missing**. Locally, if you see `ModuleNotFoundError: No module named 'google.colab'`, the notebook couldn't find the data: check the filenames and that the zips are in the same folder as the notebook.
-
-## 7. What the notebooks do
+## 6. What the notebooks do
 
 Run the cells in order. Each numbered section matches a heading in the notebook. Tables are shown as pandas tables.
 
@@ -224,7 +173,7 @@ These analyses were **not used for model or feature selection**.
 6. **Noise-feature control:** replaces the four gait features with four random-noise columns, to test whether the Random Forest improvement is specific to gait.
 7. **Sensitivity analysis:** repeats the cross-validation on training participants whose `medica1l` status was the same at T1 and T3.
 
-## 8. Expected outputs
+## 7. Expected outputs
 
 **Main notebook** (`results/tables/`, `results/figures/`):
 
@@ -292,14 +241,14 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 
 ![Figure 1: MAE comparison](results/figures/Figure1_MAE_comparison.png)
 
-## 9. Reproducibility notes
+## 8. Reproducibility notes
 
 * A fixed seed (`SEED = 42`) controls the train/test split, the CV folds, the Random Forest, the bootstrap and the noise columns. Rerunning with the same data and package versions gives the same numbers.
 * The split is at the participant level (one row per participant, checked by an assertion in the code). All models and baselines share identical CV folds.
 * The exploratory notebook repeats the same preparation and split, so its training participants are identical to the main notebook's.
 * The gait-feature correlations use only the training participants, so the test set is never examined before evaluation.
 
-## 10. Responsible use and limitations
+## 9. Responsible use and limitations
 
 * The dataset authors de-identified the data. We made no attempt to link records to outside data, and we do not redistribute the raw data.
 * The test set is small (85 participants), so the confidence intervals are wide. By chance, the test set also worsened more than the training set (mean change 4.19 vs 2.29).
@@ -309,7 +258,7 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 * The 5-point threshold is based on the published minimal clinically important worsening; the binary results still need validation in an independent cohort.
 * This is research code only, **not validated for clinical use.**
 
-## 11. Citation and license
+## 10. Citation and license
 
 If you use this work, please cite the dataset and follow its CC BY-NC-ND 4.0 terms:
 
