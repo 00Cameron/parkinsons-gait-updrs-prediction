@@ -1,4 +1,4 @@
-Model,TN,FP,FN,TP,Accuracy,Sensitivity,Specificity,Balanced acc.,AUC,AUC 95% CI
+Model,TN,FP,FN,TP,Accuracy,Recall,Specificity,Balanced acc.,AUC,AUC 95% CI
 Ridge - Clinical Only,35,7,30,13,56.5%,30.2%,83.3%,56.8%,0.61,0.49-0.73
 Ridge - Clinical + Gait,31,11,35,8,45.9%,18.6%,73.8%,46.2%,0.57,0.44-0.69
 Random Forest - Clinical Only,25,17,21,22,55.3%,51.2%,59.5%,55.3%,0.56,0.44-0.69
