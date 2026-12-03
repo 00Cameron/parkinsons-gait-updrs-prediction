@@ -4,8 +4,7 @@
 
 | Notebook | Open |
 |---|---|
-| `updrs_change_prediction.ipynb` (main analysis) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/00Cameron/parkinsons-gait-updrs-prediction/blob/main/updrs_change_prediction.ipynb) |
-| `exploratory_analyses.ipynb` (supplementary checks) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/00Cameron/parkinsons-gait-updrs-prediction/blob/main/exploratory_analyses.ipynb) |
+| `updrs_change_prediction.ipynb` (main analysis + appendix of exploratory analyses) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/00Cameron/parkinsons-gait-updrs-prediction/blob/main/updrs_change_prediction.ipynb) |
 
 ## 1. Research question
 
@@ -40,21 +39,21 @@ A **supplementary binary analysis** asks whether the models can identify **clini
 
 ## 3. How to access the data
 
-Both notebooks need the **same two files** from the Zenodo record:
+The notebook needs **two files** from the Zenodo record:
 
 | File (exact name) | Size | What it contains | Direct download |
 |---|---|---|---|
-| `Clinical Data.zip` | 5.2 MB | One CSV per clinical instrument across visits T1–T5. The notebooks use the cohort/site file (to find PD participants) and the MDS-UPDRS file (`T1-T5-study-instances-mds.csv`), which also holds the medication fields used in the exploratory notebook. | https://zenodo.org/records/21060991/files/Clinical%20Data.zip?download=1 |
-| `Aggregated DMO Data.zip` | 4.7 MB | One nested zip per visit (`T1 Aggregated DMO Data.zip` … `T5 …`). The notebooks read the T1 weekly aggregates from inside it. | https://zenodo.org/records/21060991/files/Aggregated%20DMO%20Data.zip?download=1 |
+| `Clinical Data.zip` | 5.2 MB | One CSV per clinical instrument across visits T1–T5. The notebook uses the cohort/site file (to find PD participants) and the MDS-UPDRS file (`T1-T5-study-instances-mds.csv`), which also holds the medication fields used in the Appendix. | https://zenodo.org/records/21060991/files/Clinical%20Data.zip?download=1 |
+| `Aggregated DMO Data.zip` | 4.7 MB | One nested zip per visit (`T1 Aggregated DMO Data.zip` … `T5 …`). The notebook reads the T1 weekly aggregates from inside it. | https://zenodo.org/records/21060991/files/Aggregated%20DMO%20Data.zip?download=1 |
 
-The record's other files are **not needed**: `Walking Bout DMO Data.zip` (about 956 MB), `Main datasets for analysis.zip`, `Flowcharts.zip` and `ChangeLog.txt`. `Data Dictionary.zip` is helpful for looking up variable names such as `ws_1030_avg_w`, but the notebooks don't need it.
+The record's other files are **not needed**: `Walking Bout DMO Data.zip` (about 956 MB), `Main datasets for analysis.zip`, `Flowcharts.zip` and `ChangeLog.txt`. `Data Dictionary.zip` is helpful for looking up variable names such as `ws_1030_avg_w`, but the notebook doesn't need it.
 
 You can check your downloads against the MD5 checksums listed on the Zenodo record page.
 
 ### Important: filenames and unzipping
 
-1. **Do not unzip either file.** The notebooks read both zips directly, including the T1 zip nested inside `Aggregated DMO Data.zip`.
-2. **The filenames must match exactly, including the spaces:** `Clinical Data.zip` and `Aggregated DMO Data.zip`. The notebooks look for these names and stop with `FileNotFoundError` or `KeyError` if they differ.
+1. **Do not unzip either file.** The notebook reads both zips directly, including the T1 zip nested inside `Aggregated DMO Data.zip`.
+2. **The filenames must match exactly, including the spaces:** `Clinical Data.zip` and `Aggregated DMO Data.zip`. The notebook looks for these names and stop with `FileNotFoundError` or `KeyError` if they differ.
 3. **Check the file sizes.** If a download is only a few KB, Zenodo returned a web page instead of the file. Download it again, or use the API link `https://zenodo.org/api/records/21060991/files/Aggregated%20DMO%20Data.zip/content` (and similarly for the other file).
 4. **Watch out for automatic renaming.** Some tools change the names when they save the files:
 
@@ -75,24 +74,24 @@ You can check your downloads against the MD5 checksums listed on the Zenodo reco
 ```
 .
 ├── README.md                          # this file
-├── updrs_change_prediction.ipynb      # MAIN ANALYSIS: models, CV, paired test, held-out test,
-│                                      #   binary analysis; Tables 1–3, S1 and Figures 1, 2, S1
-├── exploratory_analyses.ipynb         # gait correlations and collinearity, medication state,
+├── updrs_change_prediction.ipynb      # models, CV, paired test, held-out test, binary analysis
+│                                      #   (Tables 1–3, S1; Figures 1, 2, S1), then an Appendix with
+│                                      #   gait correlations and collinearity, medication state,
 │                                      #   exclusions/attrition, noise control, stable-medication check
 └── results/
-    ├── figures/                       # PNG figures produced by the notebooks
-    └── tables/                        # every table from both notebooks as CSV (see section 7)
+    ├── figures/                       # PNG figures produced by the notebook
+    └── tables/                        # every table from the notebook as CSV (see section 7)
 ```
 
-Both notebooks are saved **with their outputs**, so every table and figure can be viewed on GitHub or in Colab without running anything. The data zips are listed in `.gitignore` so they can't be committed by accident.
+The notebook is saved **with its outputs**, so every table and figure can be viewed on GitHub or in Colab without running anything. The data zips are listed in `.gitignore` so they can't be committed by accident.
 
 ## 5. How to run in Google Colab
 
-We developed and ran the project in **Google Colab** on a free **CPU** runtime. No GPU is needed. Colab already has every package the notebooks use (NumPy, pandas, SciPy, scikit-learn and Matplotlib), so there is nothing to install.
+We developed and ran the project in **Google Colab** on a free **CPU** runtime. No GPU is needed. Colab already has every package the notebook uses (NumPy, pandas, SciPy, scikit-learn and Matplotlib), so there is nothing to install.
 
-**Open a notebook.** Click a Colab badge at the top of this page. You can also go to [colab.research.google.com](https://colab.research.google.com) → **File → Open notebook → GitHub**, paste `00Cameron/parkinsons-gait-updrs-prediction`, and choose the notebook. To keep your own editable copy, use **File → Save a copy in Drive**.
+**Open the notebook.** Click the Colab badge at the top of this page. You can also go to [colab.research.google.com](https://colab.research.google.com) → **File → Open notebook → GitHub**, paste `00Cameron/parkinsons-gait-updrs-prediction`, and choose `updrs_change_prediction.ipynb`. To keep your own editable copy, use **File → Save a copy in Drive**.
 
-**Each notebook runs on its own.** The exploratory notebook repeats the main notebook's data preparation and train/test split (same seed), so it doesn't depend on the main notebook having been run first. Each Colab session needs the two data zips, added with **one** of the three options below.
+Each Colab session needs the two data zips, added with **one** of the three options below. The Appendix uses the data, models and split defined earlier in the notebook, so run the notebook from the top (**Runtime → Run all**).
 
 ### Option A: Upload when prompted (the default)
 
@@ -145,13 +144,11 @@ Then rerun from the first code cell.
 
 ### Saving the figures from Colab
 
-The main notebook saves its three PNG figures to the session's working folder, `/content`. Download them from the **Files** panel (right-click → **Download**) before the session ends. Copies from our run are already in `results/figures/`.
+The notebook saves its three PNG figures to the session's working folder, `/content`. Download them from the **Files** panel (right-click → **Download**) before the session ends. Copies from our run are already in `results/figures/`.
 
-## 6. What the notebooks do
+## 6. What the notebook does
 
 Run the cells in order. Each numbered section matches a heading in the notebook. Tables are shown as pandas tables.
-
-### `updrs_change_prediction.ipynb`: main analysis
 
 1. **Setup and data loading:** imports, fixed seed (`SEED = 42`), the worsening threshold (`THRESHOLD = 5` points), and reading the zips.
 2. **Build the matched dataset:** keeps PD participants only, takes valid T1 and T3 MDS-UPDRS III scores (0–132) and merges them with the T1 gait data by `participantid`. Of the 532 PD participants with baseline gait data, **422** have valid scores at both visits.
@@ -161,21 +158,19 @@ Run the cells in order. Each numbered section matches a heading in the notebook.
 6. **Held-out test evaluation:** each model is refit on the full training set. Test MAE, RMSE and R² are reported. Bootstrap 95% CIs (5,000 resamples) are given for the effect of adding gait and for the advantage over the median baseline. The point estimates are the observed test-set differences. This section also makes Figure 1 and Figure 2, a four-panel plot of actual vs predicted change for every model (Ridge and Random Forest, each with clinical-only and clinical + gait inputs), with a table of the spread of each model's predictions.
 7. **Supplementary binary analysis:** worsening of ≥ 5 points, with confusion matrices (Figure S1), accuracy, sensitivity, specificity, balanced accuracy and AUC (with bootstrap CI).
 
-### `exploratory_analyses.ipynb`: supplementary checks
+### Appendix - Exploratory Analysis
 
-These analyses were **not used for model or feature selection**.
+These analyses were **not used for model or feature selection**. They reuse the data, features, models, train/test split and cross-validation functions from the main sections.
 
-1. **Setup, data loading and matched dataset:** identical to the main notebook.
-2. **Features, models, train/test split and CV helpers:** identical split (seed 42), so the training participants match.
-3. **Gait features vs. change and collinearity:** Spearman correlations of all baseline gait features with the change (training set only), correlations among the four selected features, and variance inflation factors.
-4. **Medication state at the two visits:** T1-vs-T3 crosstabs for `medica1l`, `clinst1l` and `levdop1l`, and the change in time since the last dose.
-5. **Exclusions and attrition:** why participants were excluded (participant flow), and a comparison of included vs excluded participants at baseline (Mann–Whitney tests).
-6. **Noise-feature control:** replaces the four gait features with four random-noise columns, to test whether the Random Forest improvement is specific to gait.
-7. **Sensitivity analysis:** repeats the cross-validation on training participants whose `medica1l` status was the same at T1 and T3.
+* **A.1 Gait features vs. change and collinearity:** Spearman correlations of all baseline gait features with the change (training set only), correlations among the four selected features, and variance inflation factors.
+* **A.2 Medication state at the two visits:** T1-vs-T3 crosstabs for `medica1l`, `clinst1l` and `levdop1l`, and the change in time since the last dose.
+* **A.3 Exclusions and attrition:** why participants were excluded (participant flow), and a comparison of included vs excluded participants at baseline (Mann–Whitney tests).
+* **A.4 Noise-feature control:** replaces the four gait features with four random-noise columns, to test whether the Random Forest improvement is specific to gait.
+* **A.5 Sensitivity analysis:** repeats the cross-validation on training participants whose `medica1l` status was the same at T1 and T3.
 
 ## 7. Expected outputs
 
-**Main notebook** (`results/tables/`, `results/figures/`):
+**Main analysis** (`results/tables/`, `results/figures/`):
 
 | Report item | File | Section |
 |---|---|---|
@@ -190,17 +185,17 @@ These analyses were **not used for model or feature selection**.
 | **Figure S1:** confusion matrices | `Binary_Confusion_Matrices.png` | 7 |
 | Supporting tables | `Change_distribution.csv`, `Missing_values.csv`, `Train_vs_test_change.csv`, `Predictions_above_threshold.csv` | 2, 3, 6 |
 
-**Exploratory notebook** (table files start with `S_`):
+**Appendix** (table files start with `S_`):
 
 | Item | File | Section |
 |---|---|---|
-| Gait-feature correlations with change (chart + top 10 + the four selected) | `Supplementary_gait_correlations.png`, `S_Top_gait_correlations.csv`, `S_Selected_gait_correlations.csv` | 3 |
-| Correlations among the selected gait features; VIF | `S_Gait_intercorrelations.csv`, `S_VIF.csv` | 3 |
-| Medication crosstabs and number of changed statuses | `S_Crosstab_medica1l.csv`, `S_Crosstab_clinst1l.csv`, `S_Crosstab_levdop1l.csv`, `S_Medication_changes.csv` | 4 |
-| Participant flow (exclusions) | `S_Participant_flow.csv` | 5 |
-| Included vs excluded at baseline | `S_Included_vs_excluded.csv`, `S_MannWhitney_attrition.csv` | 5 |
-| Noise-feature control | `S_Noise_control.csv` | 6 |
-| Stable-medication sensitivity analysis | `S_Stable_med_CV.csv`, `S_Stable_med_paired.csv` | 7 |
+| Gait-feature correlations with change (chart + top 10 + the four selected) | `Supplementary_gait_correlations.png`, `S_Top_gait_correlations.csv`, `S_Selected_gait_correlations.csv` | A.1 |
+| Correlations among the selected gait features; VIF | `S_Gait_intercorrelations.csv`, `S_VIF.csv` | A.1 |
+| Medication crosstabs and number of changed statuses | `S_Crosstab_medica1l.csv`, `S_Crosstab_clinst1l.csv`, `S_Crosstab_levdop1l.csv`, `S_Medication_changes.csv` | A.2 |
+| Participant flow (exclusions) | `S_Participant_flow.csv` | A.3 |
+| Included vs excluded at baseline | `S_Included_vs_excluded.csv`, `S_MannWhitney_attrition.csv` | A.3 |
+| Noise-feature control | `S_Noise_control.csv` | A.4 |
+| Stable-medication sensitivity analysis | `S_Stable_med_CV.csv`, `S_Stable_med_paired.csv` | A.5 |
 
 ### Headline values from our run
 
@@ -230,7 +225,7 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 | Random Forest – Clinical only | 55.3% | 51.2% | 59.5% | 55.3% | 0.56 (0.44–0.69) |
 | Random Forest – Clinical + Gait | 49.4% | 20.9% | 78.6% | 49.8% | 0.60 (0.48–0.72) |
 
-**Exploratory checks:**
+**Exploratory checks (Appendix):**
 
 * **Exclusions:** 110 of 532 excluded. 108 had no valid T3 score, 3 had no valid T1 score, and 1 was missing both. Excluded participants had similar baseline UPDRS (p = 0.97) but slower walking speed (p = 0.014) and shorter stride length (p < 0.001).
 * **Collinearity:** walking speed and stride length correlate at ρ = 0.86 (VIF about 34 and 32), and cadence has a VIF of 9.
@@ -245,7 +240,7 @@ These used a fixed seed. Other library versions may differ slightly, so use them
 
 * A fixed seed (`SEED = 42`) controls the train/test split, the CV folds, the Random Forest, the bootstrap and the noise columns. Rerunning with the same data and package versions gives the same numbers.
 * The split is at the participant level (one row per participant, checked by an assertion in the code). All models and baselines share identical CV folds.
-* The exploratory notebook repeats the same preparation and split, so its training participants are identical to the main notebook's.
+* The Appendix uses the same training participants as the main analysis.
 * The gait-feature correlations use only the training participants, so the test set is never examined before evaluation.
 
 ## 9. Responsible use and limitations
